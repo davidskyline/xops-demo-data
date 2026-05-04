@@ -1,0 +1,469 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "asset-manager-export.v0.schema.json",
+  "title": "Asset Manager Import",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/Asset"
+  },
+  "$defs": {
+    "Asset": {
+      "type": "object",
+      "required": [
+        "StatusId",
+        "AssetInformation"
+      ],
+      "properties": {
+        "StatusId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "AssetInformation": {
+          "$ref": "#/$defs/AssetInformation"
+        },
+        "AssetNetworkDetails": {
+          "$ref": "#/$defs/AssetNetworkDetails"
+        },
+        "AssetLocation": {
+          "$ref": "#/$defs/AssetLocation"
+        },
+        "AssetLifecycle": {
+          "$ref": "#/$defs/AssetLifecycle"
+        },
+        "AssetOwnership": {
+          "$ref": "#/$defs/AssetOwnership"
+        },
+        "AssetCustody": {
+          "$ref": "#/$defs/AssetCustody"
+        },
+        "AssetPorts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssetPort"
+          }
+        },
+        "AssetPowerPorts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssetPowerPort"
+          }
+        },
+        "AssetHolders": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssetHolder"
+          }
+        },
+        "Properties": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "null"
+            ]
+          }
+        },
+        "LinkedElements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LinkedElement"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "AssetInformation": {
+      "type": "object",
+      "required": [
+        "AssetId",
+        "AssetName",
+        "AssetClassId",
+        "AssetClassName"
+      ],
+      "properties": {
+        "AssetId": {
+          "type": "string"
+        },
+        "AssetName": {
+          "type": "string"
+        },
+        "AssetClassId": {
+          "type": "string"
+        },
+        "AssetClassName": {
+          "type": "string"
+        },
+        "AssetDescription": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "FwOs": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "SerialNumber": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "HardwareVersion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "AssetNetworkDetails": {
+      "type": "object",
+      "properties": {
+        "MainIpv4AddressPortId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "MainIpv4AddressPortName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "MainIpv6AddressPortId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "MainIpv6AddressPortName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "MACAddress": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "AssetLocation": {
+      "type": "object",
+      "properties": {
+        "HolderNumber": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "ParentAssetId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ParentAssetName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "RackId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "RackName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "RackPosition": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "Side": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "DeskId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "DeskName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ContainerId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ContainerName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "RoomId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "RoomName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "AssetLifecycle": {
+      "type": "object",
+      "properties": {
+        "PurchaseDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "FirstUseDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "EndOfWarrantyDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "InstallationDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "InstallationUserId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "InstallationUserName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ModificationDate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "ModificationUserId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ModificationUserName": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "EndOfLife": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "AssetOwnership": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "AssetCustody": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "AssetPort": {
+      "type": "object",
+      "properties": {
+        "DataPortInfo": {
+          "$ref": "#/$defs/DataPortInfo"
+        },
+        "AddressInfo": {
+          "$ref": "#/$defs/AddressInfo"
+        },
+        "Asset": {
+          "$ref": "#/$defs/AssetRef"
+        },
+        "PrimaryPortRelation": {
+          "type": "object",
+          "properties": {
+            "IsPrimaryIpv4": {
+              "type": "boolean"
+            },
+            "IsPrimaryIpv6": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "AssetPowerPort": {
+      "type": "object",
+      "properties": {
+        "PowerPortInfo": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "Asset": {
+          "$ref": "#/$defs/AssetRef"
+        }
+      },
+      "additionalProperties": false
+    },
+    "DataPortInfo": {
+      "type": "object",
+      "properties": {
+        "PortName": {
+          "type": "string"
+        },
+        "PortNumber": {
+          "type": "integer"
+        },
+        "OutputType": {
+          "type": "integer"
+        },
+        "Exposure": {
+          "type": "integer"
+        },
+        "PortType": {
+          "type": "string"
+        },
+        "PortTypeName": {
+          "type": "string"
+        },
+        "Label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "AddressInfo": {
+      "type": "object",
+      "properties": {
+        "IPV4Address": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "IPV6Address": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "Hostname": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "DNS": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "AssetRef": {
+      "type": "object",
+      "properties": {
+        "AssetId": {
+          "type": "string"
+        },
+        "AssetName": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "AssetHolder": {
+      "type": "object",
+      "properties": {
+        "SlotNumber": {
+          "type": "integer"
+        },
+        "HierarchyRole": {
+          "type": "string"
+        },
+        "Label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "LinkedElement": {
+      "type": "object",
+      "properties": {
+        "ElementId": {
+          "type": "string"
+        },
+        "IsPrimary": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
